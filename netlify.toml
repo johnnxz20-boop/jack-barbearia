@@ -1,0 +1,15 @@
+# Netlify: publica public/ e as funções em netlify/functions/.
+# O front continua chamando /api/* e o redirect abaixo reescreve para
+# /.netlify/functions/*, sem mudar a URL que o visitante vê.
+# As funções da Vercel em api/ foram mantidas, então o mesmo código
+# também pode ser publicado na Vercel sem mudança.
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  command = "npm ci"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
