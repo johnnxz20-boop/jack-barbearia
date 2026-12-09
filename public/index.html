@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jack Barbearia · Premium Barbershop — Agendamento</title>
+<meta name="description" content="Jack Barbearia — Premium Barbershop · Since 2022. Agende seu horário às sextas e sábados e confirme no WhatsApp.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a0c; --panel:#131318; --panel2:#1a1a21; --line:#2a2a33;
+  --white:#f5f2ea; --muted:#a7a5ad; --red:#d9232e; --red-dark:#a3121c;
+  --blue:#2456c8; --blue-light:#4d7ef0; --gold:#c9a86a; --wa:#1faa55;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Barlow',system-ui,sans-serif;color-scheme:dark;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+h1,h2,h3,.bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:.04em;font-weight:400}
+.label{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-weight:600}
+
+/* Postes de barbearia nas laterais */
+.pole{position:fixed;top:0;bottom:0;width:14px;z-index:0;opacity:.85;
+  background:repeating-linear-gradient(45deg,var(--red) 0 14px,#fff 14px 28px,var(--blue) 28px 42px,#fff 42px 56px);
+  background-size:200% 200%;animation:spin 6s linear infinite}
+.pole.left{left:0}.pole.right{right:0}
+@keyframes spin{to{background-position:0 200%}}
+@media(max-width:700px){.pole{width:8px}}
+
+/* Hero */
+.hero{position:relative;text-align:center;padding:56px 0 40px;overflow:hidden;
+  background:linear-gradient(rgba(10,10,12,.82),rgba(10,10,12,.94)),url('assets/barber.jpg') center/cover no-repeat,radial-gradient(circle at 50% 0%,#1d1d26,#0a0a0c 70%)}
+.hero .logo{width:196px;height:196px;object-fit:cover;border-radius:50%;border:4px solid var(--red);box-shadow:0 0 0 6px rgba(217,35,46,.25),0 18px 40px rgba(0,0,0,.6)}
+.hero h1{font-size:clamp(52px,9vw,92px);line-height:.95;margin-top:18px}
+.hero h1 span{color:var(--red)}
+.hero .sub{font-family:'Barlow Condensed',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-size:17px;margin-top:6px}
+.hero .since{color:var(--muted);font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin-top:4px}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.chip{border:1px solid var(--line);background:rgba(19,19,24,.85);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.chip b{color:var(--red)}
+.btn{display:inline-block;border:none;cursor:pointer;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:10px;padding:14px 24px;font-size:18px;transition:transform .12s ease,filter .12s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.btn-red{background:var(--red);color:#fff}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid var(--line)}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+
+/* Seções */
+section{padding:44px 0}
+section h2{font-size:clamp(34px,6vw,48px);margin-bottom:6px}
+section h2 span{color:var(--red)}
+.lead{color:var(--muted);max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card .ico{font-size:28px}
+.card h3{font-size:26px;margin:8px 0 4px}
+.card p{color:var(--muted);font-size:15px}
+.card.sel{border-color:var(--red);box-shadow:0 0 0 2px rgba(217,35,46,.35)}
+.note{margin-top:16px;color:var(--muted);font-size:15px}
+.note b{color:var(--gold)}
+
+/* Agendamento */
+.steps{display:grid;gap:18px;margin-top:22px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step h3{font-size:26px}
+.step h3 .n{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:var(--red);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:17px;margin-right:8px;vertical-align:2px}
+.step:nth-child(even) h3 .n{background:var(--blue)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.svc{border:1px solid var(--line);background:var(--panel2);color:var(--white);border-radius:10px;padding:12px 10px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:17px;letter-spacing:.04em;cursor:pointer;text-transform:uppercase}
+.svc.sel{border-color:var(--red);background:rgba(217,35,46,.18);box-shadow:0 0 0 2px rgba(217,35,46,.4)}
+.day-grid,.time-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.day,.time{border:1px solid var(--line);background:var(--panel2);color:var(--white);border-radius:10px;padding:11px 16px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:17px;cursor:pointer}
+.day.sel,.time.sel{border-color:var(--red);background:rgba(217,35,46,.18);box-shadow:0 0 0 2px rgba(217,35,46,.4)}
+.time:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.time small{display:block;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+input[type=text],input[type=password]{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--white);padding:13px 14px;font-size:16px;font-family:'Barlow',sans-serif;margin-top:14px}
+input:focus{outline:2px solid var(--blue-light);border-color:var(--blue-light)}
+.summary{background:var(--panel2);border:1px dashed var(--line);border-radius:10px;padding:14px 16px;margin-top:14px;font-size:16px}
+.summary b{color:var(--gold)}
+.error{color:#ff6b72;font-weight:600;margin-top:12px;min-height:1.4em}
+.success{color:#7be3a5;font-weight:600;margin-top:12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* Listas */
+.list{margin-top:14px;display:grid;gap:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;flex-wrap:wrap}
+.tag{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:#ff8a90;border:1px solid rgba(217,35,46,.5);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.btn-cancel{background:transparent;border:1px solid var(--red);color:#ff8a90;border-radius:8px;padding:8px 14px;font-family:'Barlow Condensed',sans-serif;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.06em}
+.btn-cancel:hover{background:rgba(217,35,46,.15)}
+.admin-box{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.admin-box input{flex:1;min-width:200px;margin-top:0}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;text-align:center;color:var(--muted)}
+footer b{color:var(--white)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:10;background:var(--wa);color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+@media(max-width:600px){.hero{padding-top:40px}.hero .logo{width:150px;height:150px}}
+</style>
+</head>
+<body>
+<div class="pole left" aria-hidden="true"></div>
+<div class="pole right" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="assets/logo.jpg" alt="Logo da Jack Barbearia">
+    <h1>JACK <span>BARBEARIA</span></h1>
+    <p class="sub">Premium Barbershop</p>
+    <p class="since">Since · 2022</p>
+    <div class="chips">
+      <span class="chip"><b>Sexta-feira</b> 09:00 às 19:30</span>
+      <span class="chip"><b>Sábado</b> 08:00 às 18:00</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-red" href="#agendar">✂ Agendar horário</a>
+      <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="servicos">
+    <h2>Nossos <span>serviços</span></h2>
+    <p class="lead">Escolha o serviço, o dia e o horário. Valores confirmados na conversa do WhatsApp, na hora de confirmar o agendamento.</p>
+    <div class="grid" id="servicesGrid"></div>
+  </section>
+
+  <section id="agendar">
+    <h2>Agende <span>seu horário</span></h2>
+    <p class="lead">Escolha o serviço, o dia e o horário. Ao confirmar, o horário que você reservou fica riscado como Indisponível aqui no site e não pode ser escolhido de novo — para ninguém. No final, você cai direto no nosso WhatsApp pra confirmar — a confirmação final do horário é feita lá com o barbeiro.</p>
+    <div class="steps">
+      <div class="step">
+        <h3><span class="n">1</span> Serviço</h3>
+        <div class="svc-grid" id="svcGrid"></div>
+      </div>
+      <div class="step">
+        <h3><span class="n">2</span> Dia</h3>
+        <div class="day-grid" id="dayGrid"><p class="muted">Carregando dias...</p></div>
+      </div>
+      <div class="step">
+        <h3><span class="n">3</span> Horário</h3>
+        <div class="time-grid" id="timeGrid"><p class="muted">Escolha um dia para ver os horários.</p></div>
+      </div>
+      <div class="step">
+        <h3><span class="n">4</span> Seu nome</h3>
+        <input type="text" id="clientName" maxlength="60" placeholder="Digite seu nome" autocomplete="name">
+        <div class="summary" id="summary">Falta escolher: serviço e horário.</div>
+        <p class="error" id="error"></p>
+        <p class="success" id="success"></p>
+        <a class="btn btn-wa" id="confirmBtn" href="#agendar" aria-disabled="true">Confirmar no WhatsApp · (16) 98193-2880</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="indisponiveis">
+    <h2>Horários <span>indisponíveis</span></h2>
+    <p class="lead">Horários já reservados por outros clientes aparecem aqui como indisponíveis. Precisa cancelar ou remarcar? Chame a gente no WhatsApp (16) 98193-2880.</p>
+    <div class="list" id="unavailableList"><p class="muted">Nenhum horário reservado por enquanto.</p></div>
+  </section>
+
+  <section id="agenda">
+    <h2>Agenda <span>da barbearia</span></h2>
+    <p class="lead">Área do barbeiro: os agendamentos aparecem sem o nome dos clientes. Para cancelar um horário, libere com a senha da barbearia.</p>
+    <div class="admin-box">
+      <input type="password" id="adminPassword" placeholder="Senha da barbearia" autocomplete="off">
+      <button class="btn btn-red" id="unlockBtn" type="button">Liberar cancelamento</button>
+      <button class="btn btn-ghost" id="lockBtn" type="button" style="display:none">Bloquear cancelamento de novo</button>
+    </div>
+    <p class="error" id="adminError"></p>
+    <div class="list" id="agendaList"><p class="muted">Nenhum agendamento por enquanto.</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>JACK BARBEARIA</b> · Premium Barbershop · Since 2022</p>
+    <p>Sexta 09:00–19:30 · Sábado 08:00–18:00</p>
+    <p>WhatsApp <a href="https://wa.me/5516981932880" target="_blank" rel="noopener">(16) 98193-2880</a></p>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/5516981932880" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">💬</a>
+
+<script>
+const WA_NUMBER = '5516981932880';
+const SERVICES = [
+  { id: 'Corte', icon: '✂️', desc: 'Corte social ou na tesoura/máquina, do seu jeito.' },
+  { id: 'Degradê', icon: '🔥', desc: 'Fade limpo e bem marcado, acabamento na navalha.' },
+  { id: 'Barba', icon: '🧔', desc: 'Barba desenhada e alinhada, com toalha quente.' },
+  { id: 'Corte + Barba', icon: '💈', desc: 'O combo completo pra sair renovado.' },
+  { id: 'Sobrancelha', icon: '👁️', desc: 'Design e alinhamento da sobrancelha.' },
+  { id: 'Nevou', icon: '❄️', desc: 'Descoloração platinada, o famoso nevou bem branquinho.' },
+  { id: 'Alisamento', icon: '🧴', desc: 'Alisamento capilar pra deixar o fio liso, alinhado e sem frizz.' },
+  { id: 'Luzes', icon: '🌟', desc: 'Luzes pra iluminar o visual, com mechas bem marcadas.' },
+];
+
+const state = { service: null, date: null, dayLabel: null, dateBR: null, time: null, admin: false, adminPassword: '' };
+const $ = (id) => document.getElementById(id);
+const servicesGrid = $('servicesGrid'), svcGrid = $('svcGrid'), dayGrid = $('dayGrid'),
+      timeGrid = $('timeGrid'), summaryEl = $('summary'), errorEl = $('error'),
+      successEl = $('success'), confirmBtn = $('confirmBtn');
+
+function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+SERVICES.forEach((s) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `<div class="ico">${s.icon}</div><h3>${esc(s.id)}</h3><p>${esc(s.desc)}</p>`;
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', () => { selectService(s.id); document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' }); });
+  servicesGrid.appendChild(card);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'svc';
+  btn.textContent = s.id;
+  btn.dataset.service = s.id;
+  btn.addEventListener('click', () => selectService(s.id));
+  svcGrid.appendChild(btn);
+});
+
+function selectService(id) {
+  state.service = id;
+  document.querySelectorAll('.svc').forEach((b) => b.classList.toggle('sel', b.dataset.service === id));
+  document.querySelectorAll('#servicesGrid .card').forEach((c, i) => c.classList.toggle('sel', SERVICES[i].id === id));
+  updateSummary();
+}
+
+async function loadDays() {
+  try {
+    const res = await fetch('/api/open-days');
+    const data = await res.json();
+    dayGrid.innerHTML = '';
+    data.days.forEach((d, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day';
+      btn.dataset.date = d.date;
+      btn.innerHTML = `${esc(d.label)}<br><small>${esc(d.date.split('-').reverse().join('/'))}</small>`;
+      btn.addEventListener('click', () => selectDay(d, btn));
+      dayGrid.appendChild(btn);
+      if (i === 0) selectDay(d, btn);
+    });
+  } catch (e) {
+    dayGrid.innerHTML = '<p class="error">Não consegui carregar os dias. Tente recarregar a página.</p>';
+  }
+}
+
+async function selectDay(d, btn) {
+  state.date = d.date; state.dayLabel = d.label; state.time = null;
+  document.querySelectorAll('.day').forEach((b) => b.classList.toggle('sel', b === btn));
+  timeGrid.innerHTML = '<p class="muted">Carregando horários...</p>';
+  try {
+    const res = await fetch(`/api/availability?date=${encodeURIComponent(d.date)}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Erro ao carregar horários.');
+    state.dateBR = data.dateBR;
+    timeGrid.innerHTML = '';
+    data.slots.forEach((s) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'time';
+      b.textContent = s.time;
+      b.disabled = !s.available;
+      if (!s.available) {
+        const tag = document.createElement('small');
+        tag.textContent = 'Indisponível';
+        b.appendChild(tag);
+      }
+      b.addEventListener('click', () => {
+        state.time = s.time;
+        document.querySelectorAll('.time').forEach((t) => t.classList.toggle('sel', t === b));
+        updateSummary();
+      });
+      timeGrid.appendChild(b);
+    });
+  } catch (e) {
+    timeGrid.innerHTML = `<p class="error">${esc(e.message)}</p>`;
+  }
+  updateSummary();
+}
+
+function updateSummary() {
+  const missing = [];
+  if (!state.service) missing.push('serviço');
+  if (!state.date) missing.push('dia');
+  if (!state.time) missing.push('horário');
+  if (missing.length) {
+    summaryEl.innerHTML = `Falta escolher: <b>${missing.join(' e ')}</b>.`;
+    confirmBtn.setAttribute('aria-disabled', 'true');
+    confirmBtn.href = '#agendar';
+  } else {
+    summaryEl.innerHTML = `<b>${esc(state.service)}</b> — ${esc(state.dayLabel)}, ${esc(state.dateBR)}, às <b>${esc(state.time)}</b>.`;
+    confirmBtn.setAttribute('aria-disabled', 'false');
+  }
+}
+
+confirmBtn.addEventListener('click', async (e) => {
+  e.preventDefault();
+  errorEl.textContent = ''; successEl.textContent = '';
+  const name = $('clientName').value.trim();
+  if (!state.service || !state.date || !state.time) {
+    errorEl.textContent = 'Escolha o serviço, o dia e o horário antes de confirmar.';
+    return;
+  }
+  if (!name) {
+    errorEl.textContent = 'Digite seu nome para confirmar o agendamento.';
+    return;
+  }
+  confirmBtn.textContent = 'Reservando...';
+  confirmBtn.setAttribute('aria-disabled', 'true');
+  try {
+    const res = await fetch('/api/book', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ date: state.date, time: state.time, service: state.service, clientName: name }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Não consegui reservar. Tente outro horário.');
+    successEl.textContent = `✅ Horário reservado: ${state.service} — ${state.dayLabel} às ${state.time} ficou indisponível aqui no site. Abrimos o WhatsApp pra você confirmar com seu nome — é só enviar a mensagem que já está pronta.`;
+    await refreshAll();
+    window.open(data.whatsappUrl, '_blank', 'noopener');
+  } catch (err) {
+    errorEl.textContent = err.message;
+    await refreshAll();
+  } finally {
+    confirmBtn.textContent = 'Confirmar no WhatsApp · (16) 98193-2880';
+    updateSummary();
+  }
+});
+
+async function refreshUnavailable() {
+  const list = $('unavailableList');
+  try {
+    const res = await fetch('/api/bookings');
+    const data = await res.json();
+    if (!data.bookings.length) {
+      list.innerHTML = '<p class="muted">Nenhum horário reservado por enquanto.</p>';
+      return;
+    }
+    list.innerHTML = '';
+    data.bookings.forEach((b) => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.innerHTML = `<span>${esc(b.service)} · ${esc(b.date.split('-').reverse().join('/'))} · ${esc(b.time)}</span><span class="tag">Indisponível</span>`;
+      list.appendChild(div);
+    });
+  } catch (e) {
+    list.innerHTML = '<p class="error">Não consegui carregar os horários indisponíveis.</p>';
+  }
+}
+
+async function refreshAgenda() {
+  const list = $('agendaList');
+  try {
+    const res = await fetch('/api/bookings');
+    const data = await res.json();
+    if (!data.bookings.length) {
+      list.innerHTML = '<p class="muted">Nenhum agendamento por enquanto.</p>';
+      return;
+    }
+    list.innerHTML = '';
+    data.bookings.forEach((b) => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      const label = document.createElement('span');
+      label.textContent = `${b.time} — ${b.service} · ${b.date.split('-').reverse().join('/')}`;
+      div.appendChild(label);
+      if (state.admin) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-cancel';
+        btn.textContent = 'Cancelar';
+        btn.addEventListener('click', () => cancelBooking(b.id));
+        div.appendChild(btn);
+      }
+      list.appendChild(div);
+    });
+  } catch (e) {
+    list.innerHTML = '<p class="error">Não consegui carregar a agenda.</p>';
+  }
+}
+
+async function refreshAll() {
+  if (state.date) {
+    const btn = document.querySelector(`.day[data-date="${state.date}"]`);
+    if (btn) await selectDay({ date: state.date, label: state.dayLabel }, btn);
+  }
+  await refreshUnavailable();
+  await refreshAgenda();
+}
+
+async function cancelBooking(id) {
+  if (!confirm('Cancelar este agendamento e liberar o horário?')) return;
+  try {
+    const res = await fetch('/api/cancel', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, password: state.adminPassword }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Não consegui cancelar.');
+    await refreshAll();
+  } catch (err) {
+    $('adminError').textContent = err.message;
+    if (err.message.includes('Senha')) lockAdmin();
+  }
+}
+
+$('unlockBtn').addEventListener('click', async () => {
+  const password = $('adminPassword').value;
+  $('adminError').textContent = '';
+  if (!password) { $('adminError').textContent = 'Digite a senha da barbearia.'; return; }
+  try {
+    const res = await fetch('/api/verify-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password }),
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error('Senha incorreta.');
+    state.admin = true; state.adminPassword = password;
+    $('unlockBtn').style.display = 'none';
+    $('lockBtn').style.display = '';
+    $('adminPassword').value = '';
+    await refreshAgenda();
+  } catch (err) {
+    $('adminError').textContent = err.message;
+  }
+});
+
+function lockAdmin() {
+  state.admin = false; state.adminPassword = '';
+  $('unlockBtn').style.display = '';
+  $('lockBtn').style.display = 'none';
+  refreshAgenda();
+}
+$('lockBtn').addEventListener('click', lockAdmin);
+
+loadDays();
+refreshUnavailable();
+refreshAgenda();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"dependencies":{"bcryptjs":"^2.4.3","pg":"^8.13.1"},"description":"Site público da Jack Barbearia com agendamento em servidor (Vercel + Neon, plano gratuito).","name":"jack-barbearia","private":true,"scripts":{"dev":"node scripts/dev.mjs","hash-password":"node scripts/hash-password.mjs","test":"node scripts/test.mjs"},"type":"module","version":"1.0.0"}
